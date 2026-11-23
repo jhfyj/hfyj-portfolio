@@ -53,7 +53,7 @@
     // Project covers: flat exports of the ring's cover cards (light + dark),
     // the three cards lying face up on the table. Nenos (coming soon) is left out.
     var COVER_DIR = './assets/table-covers/';
-    var PROJECTS = ['puregym', 'bmw', 'the-dial', 'povi', 'clarus-ai', 'tech-nyu'];
+    var PROJECTS = ['puregym', 'bmw', 'the-dial', 'spot', 'clarus-ai', 'tech-nyu'];
     function faceUrl(face) {
         if (face.indexOf('cover:') === 0) {
             return COVER_DIR + face.slice(6) + (isDark() ? '-dark' : '') + '.webp';

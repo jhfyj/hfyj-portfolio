@@ -930,7 +930,7 @@ const CARD_URLS = [
     "puregym.html",                        // 1 Ã¢â‚¬â€ Puregym
     "techatnyu.html",                      // 2 Ã¢â‚¬â€ tech@nyu
     "clarusai.html",                       // 3 Ã¢â‚¬â€ Clarus AI
-    "povi.html",                           // 4 Ã¢â‚¬â€ POVI
+    "spot.html",                           // 4 Ã¢â‚¬â€ POVI
     "the-dial.html",                       // 5 Ã¢â‚¬â€ The Dial
     "bmw.html",                            // 6 Ã¢â‚¬â€ BMW Designworks
     "#",                                    // 7 Ã¢â‚¬â€ Nenos Inc. (Coming Soon)
@@ -4012,15 +4012,19 @@ const COVER_SPECS = {
         riso: { amount: 0.35, wash: 0.15 },   // film grain (Jen's poster reference)
     },
     4: {
-        cover: true, title: 'POVI',
-        description: 'Speculative mobile design for athletes, imagining a technology that doesn\u2019t exist yet.',
-        imageSrc: './Cards/covers/povi-cover.webp',
+        // SPOT (Jen, Nov 23): replaces POVI. AIGA Civic by Design, first place.
+        cover: true, title: 'SPOT',
+        accentLine: 'AIGA Civic by Design First place',
+        description: 'A city app that walks NYC street vendors from the waitlist to a legal cart.',
+        smudge: [{ word: 'cart.', from: 2, to: 5, dir: 'right' }],
+        imageSrc: './Cards/covers/spot-cover.webp',
         frame: { x: -79, y: 31, w: 1217, h: 913 },
         glows: [
-            { x: 530.5, y: 508.5, rx: 508.5, ry: 508.5, color: '#F5B846' },
-            { x: 530, y: 539, rx: 279, ry: 279, color: '#FF8629' },
+            { x: 530.5, y: 508.5, rx: 508.5, ry: 508.5, color: '#FFF27A', dark: '#C9B800' },
+            { x: 530, y: 539, rx: 279, ry: 279, color: '#FFE600', dark: '#E6CF00' },
         ],
-        riso: { amount: 0.4 },   // grain on the orange glow, like the poster
+        riso: { amount: 0.4 },
+        titleTop: 1067, bodyTop: 1174,
         wire: { x: 21, y: 20, w: 1017, h: 1000 },
     },
     5: {
@@ -4059,7 +4063,7 @@ const COVER_SPECS = {
 // Fixed scale + seeded grain = identical pixels when nothing changed, so no
 // churn. Never runs on the live site.
 const CARD_EXPORT = !!(import.meta.env && import.meta.env.DEV);
-const CARD_EXPORT_SLUGS = { 1: 'puregym', 2: 'techatnyu', 3: 'clarusai', 4: 'povi', 5: 'the-dial', 6: 'bmw', 7: 'nenos' };
+const CARD_EXPORT_SLUGS = { 1: 'puregym', 2: 'techatnyu', 3: 'clarusai', 4: 'spot', 5: 'the-dial', 6: 'bmw', 7: 'nenos' };
 const CARD_EXPORT_SCALE = 0.5;   // 530 x 725: crisp at the case pages' 205px card on a 2x screen
 const cardExportJobs = [];
 let cardExportTimer = 0;
@@ -7569,7 +7573,7 @@ const CARD_NAMES = [
     'Nenos Inc.',          // card 7
     'BMW Designworks',     // card 6
     'The Dial',            // card 5
-    'POVI',                // card 4
+    'SPOT',                // card 4
     'Clarus AI',           // card 3
     'tech@nyu Rebrand',    // card 2
     'Puregym Redesign',    // card 1

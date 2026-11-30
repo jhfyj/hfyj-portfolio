@@ -2252,8 +2252,21 @@ html.gh-handle-drag .gh-handle.br::before {
 
 @media (max-width: 500px) {
   #top-nav { padding: 16px 20px; }
+  /* Phone nav (Jen, Nov 29: "on mobile the nav bar is broken"). The pill was
+     allowed to shrink (min-width: 0 on .nav-cluster), and on her iPhone it got
+     squeezed to about 308px around 304px of content, so its side padding
+     vanished and the card/grid switch ran into the pill's right edge. It now
+     always keeps its own size. */
+  #top-nav .nav-cluster { flex-shrink: 0; }
   #nav-links { gap: 20px; }
   .grid-container { padding: 80px 1rem 40px; gap: 40px; }
+}
+/* Very narrow phones: with the pill held at full size, the gaps tighten
+   instead so it still fits inside the screen. */
+@media (max-width: 370px) {
+  #top-nav { padding-left: 10px; padding-right: 10px; }
+  #nav-links { gap: 14px; }
+  #top-nav .nav-spacer { flex-basis: 12px; }
 }
 
 /* ════════════════════════════════════════════

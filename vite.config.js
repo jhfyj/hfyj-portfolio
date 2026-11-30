@@ -29,6 +29,8 @@ const PAGES = {
     // the repo, unbuilt.
     clarusaitest: 'clarusai-test.html',
     povi: 'povi.html',
+    // SPOT (Jen, Nov 23) takes POVI's place in the ring; povi.html still builds so old links work.
+    spot: 'spot.html',
     // PureGym: the redesign (puregym-test.html) IS the PureGym page now. It is
     // built under its own name and served as puregym.html (PUREGYM_LIVE below);
     // the old puregym.html stays in the repo, unbuilt.
@@ -72,6 +74,12 @@ const CLASSIC_SCRIPTS = [
     'site.js',
     'sketchbook.js',
     'skeleton.js',
+    'spot.js',
+    'spot-gallery.js',
+    'spot-proto.js',
+    'spot-quotes.js',
+    'spot-viz.js',
+    'spot-stat-icons.js',
     'techatnyu-kw.js',
     'techatnyu-reel.js',
     'techatnyu-test.js',
@@ -102,6 +110,13 @@ const CLASSIC_STYLES = [
     'site.css',
     'skeleton.css',
     'sketchbook.css',
+    'spot.css',
+    'spot-gallery.css',
+    'spot-impact.css',
+    'spot-proto.css',
+    'spot-quotes.css',
+    'spot-viz.css',
+    'spot-stat-icons.css',
     'techatnyu.css',
     'techatnyu-kw.css',
     'techatnyu-reel.css',

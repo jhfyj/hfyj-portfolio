@@ -2055,6 +2055,8 @@ html.gh-handle-drag .gh-handle.br::before {
   margin-left: auto;
   align-self: center;
 }
+/* No arrow on hover (Jen, Nov 29): the description slides in on its own. */
+.grid-card-arrow { display: none !important; }
 
 .grid-card-image {
   position: relative;
@@ -2534,9 +2536,9 @@ html[data-card-return] body::after {
 .grid-card-image--puregym { --tile-ratio: 1266 / 760;   --tile-bg: linear-gradient(135deg, #CDE8FA 0%, #FBD3E1 100%); }
 .grid-card-image--puregym video { mix-blend-mode: normal; }
 .grid-card-image--clarus  { --tile-ratio: 16 / 9;      --tile-bg: #151515; }
-.grid-card-image--spot    { --tile-ratio: 2434 / 1826; --tile-bg: linear-gradient(160deg, #FFF7B0 0%, #FFE94F 100%); }
-/* POVI (live until SPOT ships): its clip has the white backdrop baked in, so the tile stays white like before */
-.grid-card-image--povi    { --tile-ratio: 5 / 3;       --tile-bg: #FFFFFF; }
+/* SPOT plays its cover video (Jen, Nov 28), a full 16:9 frame like Clarus, so no padding and no blend */
+.grid-card-image--spot    { --tile-ratio: 16 / 9;      --tile-bg: #151515; }
+.grid-card-image--spot video { mix-blend-mode: normal; }
 
 /* Tablet too (Jen, Nov 24: "tablet view should be the same new layout as
    mobile"): the layout runs up to 1160px, where the grid is one column. */
@@ -2578,4 +2580,25 @@ html[data-card-return] body::after {
   .grid-card-info[data-year] .grid-card-desc-row,
   .grid-card-info[data-year] .grid-card-desc,
   .grid-card-info[data-year] .grid-card-arrow { display: none; }
+}
+
+/* Desktop grid follows the tablet/phone tiles (Jen, Nov 28): the same 4px
+   corners with no shadow, and the same small regular caption with the year in
+   grey right after the title. The year is a span in each title (the phone
+   layout keeps its own ::after copy, so the span is hidden there). The hover
+   swap to the description and the two-column 5:3 grid stay as they were. */
+.grid-card-year { display: none; }
+@media (min-width: 1161px) {
+  .grid-card-image { border-radius: 4px; box-shadow: none; }
+  .grid-card-image img,
+  .grid-card-image video { border-radius: 0; }
+  .grid-card-swap { font-size: 1rem; }
+  .grid-card-title { font-weight: 400; gap: 8px; }
+  .grid-card-year {
+    display: inline;
+    font-weight: 400;
+    color: var(--t2);
+  }
+  .grid-card-desc { font-size: 0.9375rem; }
+  .grid-card-desc-row { padding: 0; }
 }

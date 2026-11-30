@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SPOT - HFYJ</title>
+    <link rel="icon" id="favicon" type="image/svg+xml" href="./assets/favicon-light.svg">
+    <script>
+        // Same theme-before-paint block as every other page (see site.js).
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (err) {}
+            var theme = (saved === 'dark' || saved === 'light') ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            var favicon = document.getElementById('favicon');
+            if (favicon) favicon.href = theme === 'dark' ? './assets/favicon-dark.svg' : './assets/favicon-light.svg';
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Figtree:wght@300;400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <script src="card-transition.js"></script>
+    <link rel="stylesheet" href="site.css" vite-ignore>
+    <link rel="stylesheet" href="skeleton.css" vite-ignore>
+    <script src="skeleton.js"></script>
+    <link rel="stylesheet" href="case.css" vite-ignore>
+    <link rel="stylesheet" href="spot.css" vite-ignore>
+    <link rel="stylesheet" href="spot-proto.css" vite-ignore>
+    <link rel="stylesheet" href="spot-gallery.css" vite-ignore>
+    <link rel="stylesheet" href="spot-viz.css" vite-ignore>
+    <link rel="stylesheet" href="spot-quotes.css" vite-ignore>
+    <link rel="stylesheet" href="spot-stat-icons.css" vite-ignore>
+    <link rel="stylesheet" href="spot-impact.css" vite-ignore>
+    <link rel="stylesheet" href="peel.css" vite-ignore>
+</head>
+<body>
+
+<nav id="topbar">
+    <div class="topbar-left">
+        <a href="index.html#cards">Home</a>
+        <span class="sep">/</span>
+        <span class="here">SPOT</span>
+    </div>
+    <div class="topbar-right">
+        <span>Product Design</span>
+        <span class="sep-lg">/</span>
+        <span>Civic</span>
+        <span class="sep-lg">/</span>
+        <span>Competition</span>
+    </div>
+    <button id="theme-toggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">
+        <span class="theme-wheel">
+            <span class="theme-face"><svg class="theme-sun" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.5V2.3M8 13.7V15.5M15.5 8H13.7M2.3 8H0.5M13.13 2.87L11.85 4.15M4.15 11.85L2.87 13.13M13.13 13.13L11.85 11.85M4.15 4.15L2.87 2.87" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+            <span class="theme-face"><svg class="theme-moon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.5 9.5A6.5 6.5 0 116.5 1.5 5.2 5.2 0 0014.5 9.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        </span>
+    </button>
+</nav>
+
+<div id="cursor-dot" aria-hidden="true"><span id="cursor-label"></span></div>
+
+<!-- Seven steps (Jen's rule: 5-7, never more than 7). -->
+<aside id="toc" aria-label="Sections">
+    <a href="#overview"><span class="suit">&spades;</span> OVERVIEW</a>
+    <a href="#results"><span class="suit">&hearts;</span> RESULTS</a>
+    <a href="#problem"><span class="suit">&clubs;</span> PROBLEM</a>
+    <a href="#solution"><span class="suit">&diams;</span> SOLUTION</a>
+    <a href="#rollout"><span class="suit">&spades;</span> ROLLOUT</a>
+    <a href="#impact"><span class="suit">&hearts;</span> IMPACT</a>
+    <a href="#reflection"><span class="suit">&clubs;</span> REFLECTION</a>
+</aside>
+
+<main class="case" id="top">
+
+    <figure class="shot shot-hero">
+        <a class="to-cards hero-home" href="index.html#cards" aria-label="Back to the cards" data-cursor="back to cards"><video src="assets/spot/cover.mp4" poster="assets/spot/cover-poster.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="auto" aria-label="SPOT cover: hands using the SPOT app on a phone, moving through the map, renewing a cart permit, checking a cart, choosing a language and scanning a city letter"></video></a>
+    </figure>
+
+    <header class="case-head">
+        <h1><a class="to-cards" href="index.html#cards" data-cursor="back to cards">SPOT</a></h1>
+        <p class="lede">A city app that walks NYC street vendors from the waitlist to a legal cart, in their own language.</p>
+        <dl class="meta">
+            <div><dt>Timeline</dt><dd>11/20-21</dd></div>
+            <div><dt>Role</dt><dd>Product designer</dd></div>
+            <div><dt>Event</dt><dd>AIGA Civic by Design</dd></div>
+            <div class="meta-team"><dt>Team</dt><dd>Myself, Naomi Jo Erny, Andrew Kim, Sophia He</dd></div>
+            <div><dt>Award</dt><dd>1st place, $1,000+</dd></div>
+        </dl>
+    </header>
+
+    <section class="case-section" id="overview">
+        <p class="eyebrow">Overview</p>
+        <p class="statement">First place out of 13 teams at AIGA Civic by Design.</p>
+        <p class="body-copy">Civic by Design asked designers to make a New York City service easier to use. Our team took on one of the hardest paperwork journeys in the city: getting a street vendor from a license to a legal cart. Our answer was SPOT, a city app that shows vendors their next step, in their language, before the deadline. We built a working prototype, pitched it in five minutes, and took first place.</p>
+    </section>
+
+    <section class="case-section" id="results">
+        <!-- Results (Jen, Nov 23): the whole text block on the left, the award photo on the right. No graphics. -->
+        <div class="res-split">
+            <div class="res-text">
+                <p class="eyebrow">Results</p>
+                <p class="statement">From 300+ applicants to first place.</p>
+                <p class="body-copy res-copy">More than <mark class="hl">300 designers</mark> applied to Civic by Design. <mark class="hl">51</mark> were picked for the final round and split into 13 teams, and ours took <mark class="hl">first place</mark>, with <mark class="hl">$1,000+</mark> in prize money and an invitation to pitch SPOT to <mark class="hl">NYC's Office of Technology and Innovation</mark>.</p>
+            </div>
+            <figure class="res-photo">
+                <img src="assets/spot/award.avif" width="900" height="675" alt="The four of us holding our first place trophies and certificates in front of the Civic by Design backdrop" data-skel>
+                <figcaption class="cap"><span class="t">Winning first place</span> The four of us at the Civic by Design final.</figcaption>
+            </figure>
+        </div>
+        <figure class="shot">
+            <video src="assets/spot/pitch-video.mp4" poster="assets/spot/pitch-video-poster.jpg" controls playsinline preload="none" aria-label="Team SPOT's pitch video, made by Sophia He"></video>
+            <figcaption class="cap"><span class="t">The pitch video</span> Our opening video for the final round, made by Sophia He.</figcaption>
+        </figure>
+    </section>
+
+    <section class="case-section" id="problem">
+        <p class="eyebrow">The problem</p>
+        <p class="statement">Vendors can't see their next step, in their language, before the deadline.</p>
+        <p class="body-copy">Getting a legal cart takes six steps across more than six city agencies, and most of it arrives as letters in English. Miss one deadline and you go back to the end of a years-long waitlist. We talked to vendors and dug through NYC Open Data to see where people get stuck.</p>
+        <!-- Problem stats (Jen, Nov 28): one SPOT Inkline icon per stat instead of the dot / route / tally graphics.
+             Icons draw on like the app's icons; see spot-stat-icons.css / spot-stat-icons.js. -->
+        <div class="pb pb-icons">
+            <div class="viz-tile" data-ink="vendor">
+                <svg class="ink" aria-hidden="true"></svg>
+                <p class="st-num"><span class="count" data-to="23000">0</span></p>
+                <p class="st-label">street vendors in New York City</p>
+                <p class="viz-note">55% speak limited English.</p>
+            </div>
+            <div class="viz-tile" data-ink="agencies">
+                <svg class="ink" aria-hidden="true"></svg>
+                <p class="st-num"><span class="count" data-to="6">0</span><span class="st-unit">+</span></p>
+                <p class="st-label">city agencies involved in applications and complaints</p>
+                <p class="viz-note">Mostly by letter, mostly in English.</p>
+            </div>
+            <div class="viz-tile" data-ink="tickets">
+                <svg class="ink" aria-hidden="true"></svg>
+                <p class="st-num"><span class="count" data-to="83112">0</span></p>
+                <p class="st-label">vending tickets written since 2022</p>
+            </div>
+        </div>
+        <!-- What we heard (Jen, Nov 23): the quote motion from her pitch deck. The viewfinder frames one
+             vendor quote at a time and glides to the next. See spot-quotes.css / spot-quotes.js. -->
+        <figure class="viz-tile sq" data-quotes aria-label="What vendors told us">
+            <div class="sq-stage">
+                <blockquote class="sq-q" style="--x: 5%; --y: 9%; --w: 58%">&ldquo;I waited 8 years. The only way to actually get a citywide permit is on the black market.&rdquo;</blockquote>
+                <blockquote class="sq-q" style="--x: 40%; --y: 58%; --w: 54%">&ldquo;The license isn&rsquo;t under your name, you are just added on.&rdquo;</blockquote>
+                <blockquote class="sq-q" style="--x: 50%; --y: 12%; --w: 44%">&ldquo;Sometimes the city gives me a hard time&hellip; from the cops, the health permit, from the fire.&rdquo;</blockquote>
+                <blockquote class="sq-q" style="--x: 8%; --y: 66%; --w: 34%">&ldquo;Money is the hardest thing.&rdquo;</blockquote>
+            </div>
+            <figcaption class="viz-note sq-src">Vendors we interviewed.</figcaption>
+        </figure>
+        <!-- Price gap (Jen, Nov 28): one compartment, styled like Clarus's ".cmp" card (big number,
+             small grey unit, one grey line, source note under the card). Both prices live in the
+             same block: $200 shows alone, gets crossed out, $18K to $25K slides in beside it from
+             the right, and the caption erases and types the new line. See [data-pc] in spot-viz.js. -->
+        <div class="pc" data-pc>
+            <div class="pc-card">
+                <p class="pc-label">A citywide vending permit</p>
+                <p class="pc-num"><span class="pc-big pc-old pc-strike">$200</span><span class="pc-new"><span class="pc-big">$18K to $25K</span></span></p>
+                <p class="pc-desc pc-typed"><span class="pc-sr">Roughly $200 from the city. On the black market, vendors told us they pay $18K to $25K for the same permit.</span><span class="pc-ghost" aria-hidden="true">What vendors told us they pay for the same permit</span><span class="pc-type" aria-hidden="true"><span class="pc-tt">Roughly what the city charges</span><span class="pc-caret"></span></span></p>
+            </div>
+            <p class="pc-note">Black market price from our vendor interviews.</p>
+        </div>
+    </section>
+
+    <section class="case-section" id="solution">
+        <p class="eyebrow">Solution</p>
+        <p class="statement">One app, from the first letter to a legal cart.</p>
+        <p class="body-copy">The city tells vendors what they need. SPOT tells them what to do next. We never ask about immigration status, and nothing is shared with police or enforcement.</p>
+
+        <!-- Prototype showcase (Jen, Nov 23): every prototype plays as a video in a drawn iPhone, after raynalai.com/glint.
+             Clips are recorded from the real prototype (CivicByDesign V3Prototype). See spot-proto.css / spot-proto.js. -->
+        <figure class="spot-show" aria-label="SPOT on an iPhone: the app icon is tapped and the app opens on Home">
+            <div class="ss-rig">
+                <div class="ip">
+                    <span class="ss-edge" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="ip-bezel">
+                        <div class="ip-screen">
+                            <div class="ss-home">
+                                <div class="ss-icon"><b><img src="assets/spot/proto/spot-logo.svg" alt=""></b><span>SPOT</span></div>
+                            </div>
+                            <div class="ss-app"><img src="assets/spot/proto/renew-poster.jpg" width="786" height="1704" alt=""></div>
+                            <div class="ip-status" aria-hidden="true"><span>9:41</span><span class="si"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.3-1.3C13.5 1.4 10.9.3 8 .3S2.5 1.4.5 3.4l1.3 1.3C3.4 3.1 5.6 2.2 8 2.2zm0 3.7c1.4 0 2.7.5 3.6 1.4l1.3-1.3C11.7 4.8 9.9 4 8 4S4.3 4.8 3.1 6l1.3 1.3c.9-.9 2.2-1.4 3.6-1.4zm0 3.6c.5 0 .9.2 1.2.5L8 11.2 6.8 10c.3-.3.7-.5 1.2-.5z" fill="currentColor"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div>
+                            <span class="ip-island" aria-hidden="true"></span>
+                            <span class="ss-glare" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </figure>
+
+        <!-- Solution gallery (Jen, Nov 28): replaces the one-phone prototype player with a spread-out mix of
+             phone videos, single UI pieces and still shots on photo backgrounds, after roydenso.com/phia.
+             Phones get their status bar, island and buttons from spot-gallery.js. See spot-gallery.css. -->
+        <div class="sg" data-sg>
+            <div class="sg-row sg-r1">
+                <figure class="sg-item">
+                    <div class="sg-tile sg-dark">
+                        <div class="ip sg-phone"><div class="ip-bezel"><div class="ip-screen">
+                            <video src="assets/spot/proto/start.mp4" poster="assets/spot/proto/start-poster.jpg" muted loop playsinline preload="none" aria-label="Prototype: Which sounds like you, I'm new to vending, Where are you starting from, Starting from scratch, then Your road to a permit"></video>
+                        </div></div></div>
+                    </div>
+                    <figcaption class="cap"><span class="t">Start from where you are</span> Pick what you already have, and SPOT lays out your road to a permit.</figcaption>
+                </figure>
+                <figure class="sg-item">
+                    <div class="sg-tile sg-light sg-ui sg-ui-next">
+                        <img class="sg-card c1" src="assets/spot/gal/ui-cost.webp?v=2" width="649" height="438" alt="The food safety course step: $53, about 15 hours, online with the exam in Manhattan, offered in six languages" loading="lazy">
+                        <img class="sg-card c2" src="assets/spot/gal/ui-need.webp?v=2" width="649" height="433" alt="What you need, 3 items: sign up for the course, finish the lessons, pass the exam" loading="lazy">
+                    </div>
+                </figure>
+            </div>
+            <div class="sg-row sg-r2">
+                <figure class="sg-item">
+                    <div class="sg-tile sg-photo">
+                        <img class="sg-bg" src="assets/spot/gal/bg-cart-night.webp" width="1400" height="927" alt="" loading="lazy">
+                        <div class="ip sg-phone sg-tilt"><div class="ip-bezel"><div class="ip-screen">
+                            <img src="assets/spot/proto/renew-poster.jpg" width="786" height="1704" alt="SPOT Home: Ready to open? Renew your cart permit" loading="lazy">
+                        </div></div></div>
+                    </div>
+                    <figcaption class="cap sg-credit-only"><span class="sg-credit">Photo: Heath Cajandig, CC BY 2.0</span></figcaption>
+                </figure>
+                <figure class="sg-item">
+                    <div class="sg-tile sg-yellow">
+                        <div class="ip sg-phone"><div class="ip-bezel"><div class="ip-screen">
+                            <video src="assets/spot/proto/map.mp4" poster="assets/spot/proto/map-poster.jpg" muted loop playsinline preload="none" aria-label="Prototype: the map of Times Square shaded by score, zooming in to the spots in one area"></video>
+                        </div></div></div>
+                    </div>
+                </figure>
+                <figure class="sg-item">
+                    <div class="sg-tile sg-light sg-ui sg-ui-lang">
+                        <div class="sg-hello" aria-hidden="true"></div>
+                        <img class="sg-card c1" src="assets/spot/gal/ui-lang-search.webp" width="707" height="97" alt="Search" loading="lazy">
+                        <div class="sg-card c2 sg-langlist" role="img" aria-label="Choose your language: English, Español, 中文, বাংলা. A tap moves between the languages and selects each one."><div class="ll-row" data-i="0"><i class="ll-rd"></i><b>English</b></div><div class="ll-row" data-i="1"><i class="ll-rd"></i><b>Español</b><small>Spanish</small></div><div class="ll-row" data-i="2"><i class="ll-rd"></i><b lang="zh">中文</b><small>Chinese</small></div><div class="ll-row" data-i="3"><i class="ll-rd"></i><b lang="bn">বাংলা</b><small>Bengali</small></div></div><span class="sg-tap" aria-hidden="true"></span>
+                    </div>
+                </figure>
+            </div>
+            <figure class="sg-item sg-wide">
+                <div class="sg-tile sg-photo">
+                    <img class="sg-bg" src="assets/spot/gal/bg-park.webp" width="1920" height="1371" alt="" loading="lazy">
+                    <div class="ip sg-phone"><div class="ip-bezel"><div class="ip-screen">
+                        <video src="assets/spot/proto/check.mp4" poster="assets/spot/proto/check-poster.jpg" muted loop playsinline preload="none" aria-label="Prototype: Check, scanning the curb, then the nearest spot where you can vend"></video>
+                    </div></div></div>
+                </div>
+                <figcaption class="cap"><span class="t">Check before a ticket does</span> Point the camera at the curb, and SPOT finds the nearest OK spot.</figcaption>
+            </figure>
+            <script src="spot-proto.js" defer></script>
+            <script src="spot-gallery.js" defer></script>
+        </div>
+    </section>
+
+    <section class="case-section" id="rollout">
+        <p class="eyebrow">Rollout</p>
+        <p class="statement">Start where the city already reaches vendors.</p>
+        <p class="body-copy">Our proposed rollout plan meets vendors where the city already reaches them. Every vendor already gets letters from the city, so we'd print a QR code on them that opens SPOT on that exact step. We'd also partner with the Street Vendor Project, which has more than 2,900 vendor members, to sign people up at drop-in hours. They bring the trust, and SPOT carries their help between visits.</p>
+        <div class="ro-row">
+            <figure class="ro">
+                <div class="ro-tile ro-qr" data-viz role="img" aria-label="A city letter with a QR code. Scanning it opens SPOT on the food safety course step.">
+                    <div class="ro-letter" aria-hidden="true">
+                        <span class="lt-line head"></span>
+                        <span class="lt-row"><span class="lt-line"></span><span class="lt-line"></span><span class="lt-line"></span><span class="lt-line"></span></span>
+                        <span class="lt-qr"><span class="lt-scan"></span></span>
+                    </div>
+                    <img class="ro-phone" src="assets/spot/step.webp?v=2" width="720" height="1560" alt="" aria-hidden="true">
+                </div>
+                <figcaption class="cap"><span class="t">A QR code on every city letter</span> Scan it, and SPOT opens on that exact step.</figcaption>
+            </figure>
+            <figure class="ro">
+                <!-- SVP tile (Jen, Nov 28): a real photo from streetvendor.org instead of the drawn drop-in line. -->
+                <div class="ro-tile ro-photo"><img src="assets/spot/svp-members.webp" width="1016" height="814" loading="lazy" alt="Street Vendor Project members on a New York street, holding up a yellow Vendor Power! shirt" data-skel></div>
+                <figcaption class="cap"><span class="t">Partner with the Street Vendor Project</span> They bring the trust. SPOT carries their help between visits. <span class="ro-credit">Photo: Street Vendor Project</span></figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Impact (Jen, Nov 29): what SPOT does for vendors next to what it does for the city, one row per idea.
+         Each row is led by a SPOT Inkline icon that draws on like the problem stats (spot-stat-icons.js). See spot-impact.css. -->
+    <section class="case-section" id="impact">
+        <p class="eyebrow">Impact</p>
+        <p class="statement">For the vendors and for the city.</p>
+        <p class="body-copy">When the rules are easy to follow, both sides win.</p>
+        <div class="im">
+            <div class="im-card viz-tile">
+                <p class="im-label">For vendors</p>
+                <div class="im-row" data-ink="vendor"><span class="im-ic" aria-hidden="true"><svg class="ink"></svg></span><p>A permit in their own name, not an $18K rental</p></div>
+                <div class="im-row" data-ink="map"><span class="im-ic" aria-hidden="true"><svg class="ink"></svg></span><p>Know where they can sell before setting up</p></div>
+                <div class="im-row" data-ink="tickets"><span class="im-ic" aria-hidden="true"><svg class="ink"></svg></span><p>Fewer tickets and fines</p></div>
+            </div>
+            <div class="im-card viz-tile">
+                <p class="im-label">For the city</p>
+                <div class="im-row" data-ink="legit"><span class="im-ic" aria-hidden="true"><svg class="ink"></svg></span><p>No more black market for permits</p></div>
+                <div class="im-row" data-ink="streets"><span class="im-ic" aria-hidden="true"><svg class="ink"></svg></span><p>Streets stay organized</p></div>
+                <div class="im-row" data-ink="savings"><span class="im-ic" aria-hidden="true"><svg class="ink"></svg></span><p>Less money spent on tickets that never get answered</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-section" id="reflection">
+        <p class="eyebrow">Reflection</p>
+        <p class="statement">Design for trust first.</p>
+        <p class="body-copy">For people who are wary of the government, the hardest part isn't the interface. It's deciding the app is safe to use. That is why SPOT asks for so little, and why it rolls out through people vendors already trust. Next, I'd test it with vendors at Street Vendor Project drop-in hours, check every language with native speakers, and connect proof straight to city records.</p>
+        <p class="body-copy">None of this happens without Naomi, Andrew and Sophia, some of the best teammates I've ever had.</p>
+        <!-- The team (Jen, Nov 23): the award photo moved up to Results, so this is just the four of us at work. -->
+        <!-- Two photos side by side (Jen, Nov 29): at work, then the selfie with the trophies after the win. -->
+        <div class="team-pair">
+            <figure class="team-one">
+                <img src="assets/spot/team-work.webp" width="880" height="495" alt="The four of us working on SPOT together at a cafe table" data-skel>
+            </figure>
+            <figure class="team-one">
+                <img src="assets/spot/team-win.webp" width="1400" height="1050" loading="lazy" alt="A selfie of the four of us with our first place trophies, certificates and flowers after the final at Parsons" data-skel>
+            </figure>
+        </div>
+    </section>
+
+    <div class="thanks">
+        <p class="thanks-title">Thanks for reading!</p>
+        <p class="thanks-blurb">Want to learn more? Curious about the details? Feel free to reach out to me at</p>
+        <p class="thanks-mail"><a href="mailto:jenniferhuang724@163.com">jenniferhuang724@163.com!</a></p>
+    </div>
+
+    <div class="next">
+        <p class="next-label">You might also enjoy&hellip;</p>
+        <div class="next-cards">
+            <div class="next-slot nc1">
+                <a class="next-card" data-card="clarusai" href="clarusai.html" data-cursor="open project"
+                   aria-label="Clarus AI"></a>
+            </div>
+            <div class="next-slot nc2">
+                <a class="next-card" data-card="the-dial" href="the-dial.html" data-cursor="open project"
+                   aria-label="The Dial"></a>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script src="analytics.js" defer></script>
+<script src="site.js"></script>
+<script src="peel.js" defer></script>
+<script src="case.js"></script>
+<script src="spot.js"></script>
+<script src="spot-viz.js"></script>
+<script src="spot-quotes.js"></script>
+<script src="spot-stat-icons.js"></script>
+</body>
+</html>

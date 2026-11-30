@@ -105,6 +105,13 @@
         setTimeout(curlIn, 300);
     }
 
+    // Nov 28: lets peel.css lift the custom cursor dot above the corner and
+    // invert it while the mouse is over the curl.
+    peel.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') root.classList.add('peel-hover');
+    });
+    peel.addEventListener('pointerleave', function () { root.classList.remove('peel-hover'); });
+
     function pressToggle() {
         var btn = document.getElementById('theme-toggle');
         if (btn) btn.click();

@@ -24,3 +24,14 @@
         io.observe(el);
     });
 })();
+
+// Results highlights sweep in once when the paragraph is on screen (Jen, Nov 23).
+(function () {
+    var el = document.querySelector('.res-copy');
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { el.classList.add('is-lit'); return; }
+    var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('is-lit'); io.disconnect(); } });
+    }, { threshold: 0.6 });
+    io.observe(el);
+})();

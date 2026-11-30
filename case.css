@@ -484,6 +484,7 @@ main { padding-bottom: 0; }
 .next-card[data-card="the-dial"] { --card-img: url('assets/cards/the-dial.webp'); --card-img-dark: url('assets/cards/the-dial-dark.webp'); }
 .next-card[data-card="bmw"] { --card-img: url('assets/cards/bmw.webp'); --card-img-dark: url('assets/cards/bmw-dark.webp'); }
 .next-card[data-card="nenos"] { --card-img: url('assets/cards/nenos.webp'); --card-img-dark: url('assets/cards/nenos-dark.webp'); }
+.next-card[data-card="spot"] { --card-img: url('assets/cards/spot.webp'); --card-img-dark: url('assets/cards/spot-dark.webp'); }
 :root[data-theme="dark"] .next-card { background-image: var(--card-img-dark); }
 
 .next-card:hover { transform: translateY(-11px); }

@@ -853,7 +853,26 @@ html.mat-ink #mat.is-lit ~ #table-heading { opacity: 0; }
   object-fit: cover;
 }
 /* Unless the work asks otherwise: see work.fit in sketchbook.js. */
-.card-well.is-contain { background-color: var(--fit-bg, #000); }
+.card-well.is-contain { background: var(--fit-bg, #000); }
+/* A phone recording (work.phone): the phone stands, rounded and a little
+   smaller, on the work's own backdrop, lifted clear of the name below. */
+.card-well.is-phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-well.is-phone img {
+  width: auto;
+  height: 80%;
+  aspect-ratio: 240 / 520;
+  object-fit: cover;
+  margin-top: -8%;
+  border-radius: 6cqw;
+  box-shadow: 0 2cqw 5cqw rgba(90, 50, 120, 0.22), 0 0.4cqw 1cqw rgba(90, 50, 120, 0.14);
+}
+.card-well.is-phone .card-name {
+  background: linear-gradient(to top, rgba(40, 20, 60, 0.52), rgba(40, 20, 60, 0));
+}
 .card-well.is-contain img { object-fit: contain; }
 
 /* The opened YouTube work. The player fills the well; the poster sits

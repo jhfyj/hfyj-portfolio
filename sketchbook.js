@@ -269,6 +269,9 @@
         if (work.fit === 'contain') {
             well.classList.add('is-contain');
             if (work.fitBg) well.style.setProperty('--fit-bg', work.fitBg);
+            // A phone recording can stand on its own backdrop (fitBg may be a
+            // gradient) instead of filling the card edge to edge.
+            if (work.phone) well.classList.add('is-phone');
         }
 
         var img = document.createElement('img');

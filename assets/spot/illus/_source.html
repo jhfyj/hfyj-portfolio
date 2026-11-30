@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  /* Fiona-style composites: Jen's site panel + SPOT's riso marker world + real UI */
+  :root{ --panel:#F5F5F7; --rule:rgba(0,0,0,.08); --ink:#141414; --cap:#737373; --y:#FFE800; }
+  html,body{margin:0;background:#fff;font-family:"DM Sans",sans-serif}
+  body{display:flex;flex-direction:column;gap:40px;padding:40px;align-items:flex-start}
+  .comp{position:relative;width:1200px;height:700px;background:var(--panel);border-radius:12px;overflow:hidden}
+  /* riso halftone: SPOT yellow dots, fading out */
+  .dots{position:absolute;border-radius:50%;
+    background-image:radial-gradient(var(--y) 34%, transparent 36%);background-size:14px 14px;
+    -webkit-mask-image:radial-gradient(circle, #000 25%, transparent 70%);mask-image:radial-gradient(circle,#000 25%,transparent 70%)}
+  .bubble{position:absolute;background:#fff;border-radius:26px;padding:22px 30px;font-size:25px;line-height:1.35;color:var(--ink);
+    box-shadow:0 18px 40px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);text-align:center}
+  .phone{position:absolute;border-radius:38px;background:#111;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.14),0 6px 14px rgba(0,0,0,.08)}
+  .phone img{display:block;width:100%;border-radius:31px}
+  .tag{position:absolute;left:36px;top:30px;font-size:17px;color:var(--cap)}
+  svg{position:absolute;inset:0;overflow:visible}
+  .mk{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+  .lbl{font-family:"DM Sans";font-weight:500;font-size:19px;letter-spacing:.08em;fill:var(--ink)}
+  .sm{font-family:"DM Sans";font-size:17px;fill:var(--ink)}
+</style></head><body>
+
+<!-- A: a letter from every agency -->
+<div class="comp" id="c1">
+  <div class="dots" style="left:330px;top:40px;width:640px;height:640px"></div>
+  <svg viewBox="0 0 1200 700">
+    <!-- fanned letters, back to front -->
+    <g transform="translate(330 170) rotate(-14)"><rect class="mk" x="0" y="0" width="260" height="330" rx="4" style="fill:#fff"/><text class="lbl" x="26" y="48">DOH</text><path class="mk" d="M26 80h170M26 108h200M26 136h140"/></g>
+    <g transform="translate(420 140) rotate(-6)"><rect class="mk" x="0" y="0" width="260" height="330" rx="4" style="fill:#fff"/><text class="lbl" x="26" y="48">DCWP</text><path class="mk" d="M26 80h190M26 108h150M26 136h200"/></g>
+    <g transform="translate(700 170) rotate(12)"><rect class="mk" x="0" y="0" width="260" height="330" rx="4" style="fill:#fff"/><text class="lbl" x="26" y="48">NYPD</text><path class="mk" d="M26 80h200M26 108h170M26 136h120"/></g>
+    <g transform="translate(560 120) rotate(2)">
+      <rect class="mk" x="0" y="0" width="270" height="350" rx="4" style="fill:#fff"/>
+      <text class="lbl" x="28" y="50">CITY NOTICE</text>
+      <path d="M26 92h150" stroke="var(--y)" stroke-width="20" stroke-linecap="round"/>
+      <path class="mk" d="M28 92h190M28 122h210M28 152h170M28 182h200M28 212h120"/>
+      <!-- SPOT corner brackets around the letter -->
+      <path class="mk" style="stroke-width:6" d="M-26 18v-44h44M252 -26h44v44M296 332v44h-44M18 376h-44v-44"/>
+      <circle cx="245" cy="300" r="11" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="bubble" style="left:70px;top:150px;transform:rotate(-5deg)">Which permit do<br>I need next?</div>
+  <div class="bubble" style="left:880px;top:470px;transform:rotate(4deg)">Is this letter<br>about my cart?</div>
+</div>
+
+<!-- B: six steps, no map -->
+<div class="comp" id="c2">
+  <div class="dots" style="left:-120px;top:300px;width:560px;height:560px"></div>
+  <svg viewBox="0 0 1200 700">
+    <path class="mk" d="M175 560 C 205 540, 225 500, 250 480 S 345 420, 400 420 S 500 520, 560 520 S 700 470, 760 440 S 905 330, 960 300 S 1065 205, 1100 150" stroke-dasharray="2 14" style="stroke-width:4"/>
+    <!-- cart at the start -->
+    <g transform="translate(70 470)">
+      <path class="mk" style="fill:#fff" d="M0 40h96v52H0zM8 40l10-30h60l10 30M48 10v-18"/>
+      <path class="mk" d="M-6 -8c20-18 88-18 108 0" />
+      <circle cx="22" cy="104" r="11" class="mk" style="fill:#fff"/><circle cx="76" cy="104" r="11" class="mk" style="fill:#fff"/>
+      <circle cx="80" cy="64" r="8" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/>
+    </g>
+    <!-- six stops -->
+    <g class="sm">
+      <circle cx="250" cy="480" r="15" fill="var(--y)" stroke="var(--ink)" stroke-width="3.2"/><text x="232" y="526">Food safety</text>
+      <circle cx="400" cy="420" r="15" fill="#fff" stroke="var(--ink)" stroke-width="3.2"/><text x="350" y="396">Vendor license</text>
+      <circle cx="560" cy="520" r="15" fill="#fff" stroke="var(--ink)" stroke-width="3.2"/><text x="520" y="572">Waitlist</text>
+      <circle cx="760" cy="440" r="15" fill="#fff" stroke="var(--ink)" stroke-width="3.2"/><text x="700" y="486">Supervisory license</text>
+      <circle cx="960" cy="300" r="15" fill="#fff" stroke="var(--ink)" stroke-width="3.2"/><text x="900" y="270">Cart permit</text>
+      <circle cx="1100" cy="150" r="15" fill="#fff" stroke="var(--ink)" stroke-width="3.2"/><text x="1010" y="120">Inspection</text>
+    </g>
+  </svg>
+  <div class="bubble" style="left:460px;top:120px;transform:rotate(-4deg)">Where do I<br>even start?</div>
+  <div class="bubble" style="left:520px;top:600px;padding:14px 22px;font-size:20px;transform:rotate(3deg)">the wait can take years</div>
+</div>
+
+<!-- C: SPOT on the street -->
+<div class="comp" id="c3">
+  <div class="dots" style="left:250px;top:-60px;width:760px;height:760px"></div>
+  <svg viewBox="0 0 1200 700">
+    <!-- marker street: curb, sidewalk, a hydrant, cart -->
+    <path class="mk" d="M0 600h1200M0 640h1200"/>
+    <path class="mk" d="M150 600V430"/><rect class="mk" x="96" y="380" width="108" height="64" rx="4" style="fill:#fff"/><text class="lbl" x="150" y="406" text-anchor="middle" style="font-size:14px">NO</text><text class="lbl" x="150" y="428" text-anchor="middle" style="font-size:14px">VENDING</text>
+    <g transform="translate(940 470)">
+      <path class="mk" style="fill:#fff" d="M0 40h140v80H0zM14 40l16-40h80l16 40M70 0v-30M-10 -40c30-26 130-26 160 0"/>
+      <circle cx="30" cy="132" r="14" class="mk" style="fill:#F5F5F7"/><circle cx="110" cy="132" r="14" class="mk" style="fill:#F5F5F7"/>
+      <circle cx="116" cy="80" r="10" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="phone" style="left:395px;top:86px;width:215px;transform:rotate(-6deg)"><img src="a-home-renew.png"></div>
+  <div class="phone" style="left:625px;top:70px;width:215px;transform:rotate(5deg)"><img src="a-permits.png"></div>
+  <div class="bubble" style="left:80px;top:170px;transform:rotate(-4deg)">Renew by Feb 9,<br>right from here</div>
+  <div class="bubble" style="left:900px;top:220px;transform:rotate(4deg)">Every permit<br>in one place</div>
+</div>
+
+</body></html>

@@ -39,15 +39,6 @@
       "src": "https://framerusercontent.com/images/dHM16qB4ATBKwW22ahQz6ktTvMw.jpg?scale-down-to=1024&width=3000&height=4500"
     },
     {
-      "id": "lDNV1vzXEexp0Rmad7qjZ033U",
-      "title": "Enclosure",
-      "category": "installation",
-      "file": "installation-kusama.jpg",
-      "width": 2400,
-      "height": 1600,
-      "src": "https://framerusercontent.com/images/lDNV1vzXEexp0Rmad7qjZ033U.jpg?scale-down-to=1024&width=2400&height=1600"
-    },
-    {
       "id": "RcoEpMDGcoBVIveiyqeOC7XEj6Q",
       "title": "Father",
       "category": "oil painting",
@@ -75,15 +66,6 @@
       "src": "https://framerusercontent.com/images/GQHbaGUvUhTktSTob8fgQogHo0.gif?width=426&height=240",
       "animated": true,
       "poster": "installation-sound-poster.jpg"
-    },
-    {
-      "id": "vlVweQSEjlM5QXWM3KpsMDOHch0",
-      "title": "Aftermath",
-      "category": "Installation",
-      "file": "oil-painting-2024-vlVweQ.jpg",
-      "width": 4500,
-      "height": 3014,
-      "src": "https://framerusercontent.com/images/vlVweQSEjlM5QXWM3KpsMDOHch0.jpg?scale-down-to=1024&width=4500&height=3014"
     },
     {
       "id": "mj0nrMkMj8DD4uchDZkzUmyk",
@@ -137,15 +119,6 @@
       "src": "https://framerusercontent.com/images/t79R3zfe0zDpPTrNRfuESz3EPRQ.gif?width=426&height=240",
       "animated": true,
       "poster": "3d-modeling-unity-poster.jpg"
-    },
-    {
-      "id": "t9oigYOfxNTz926iHPKaAtpUyDI",
-      "title": "Study",
-      "category": "Sketch",
-      "file": "sketch-study.jpg",
-      "width": 3024,
-      "height": 3763,
-      "src": "https://framerusercontent.com/images/t9oigYOfxNTz926iHPKaAtpUyDI.jpg?scale-down-to=1024&width=3024&height=3763"
     },
     {
       "id": "6cQg6SJ4jhy8KSrR0myFWhtD5A",
@@ -207,15 +180,6 @@
       "poster": "installation-experimentation-poster.jpg"
     },
     {
-      "id": "EfGjLePoHdvBBBLjagmoVp4uYY",
-      "title": "Forgiveness",
-      "category": "Mixed Media",
-      "file": "artwork-mixed-media.jpg",
-      "width": 963,
-      "height": 2400,
-      "src": "https://framerusercontent.com/images/EfGjLePoHdvBBBLjagmoVp4uYY.jpg?scale-down-to=1024&width=963&height=2400"
-    },
-    {
       "id": "UziYsl8DnbR0ycnjDg2e3PWuQ6U",
       "title": "Branding",
       "category": "Graphic Design",
@@ -275,6 +239,114 @@
       "height": 426,
       "animated": true,
       "poster": "havefun-poster.jpg"
+    },
+    {
+      "id": "povi-app",
+      "title": "POVI App",
+      "category": "speculative design",
+      "file": "povi-app.gif",
+      "width": 426,
+      "height": 218,
+      "animated": true,
+      "poster": "povi-app-poster.jpg",
+      "description": "What does it mean to create speculative design for a technology that doesn't exist yet?",
+      "youtube": "31NLlJ2n3mA",
+      "link": "povi.html"
+    },
+    {
+      "id": "povi-unity",
+      "title": "POVI in Unity",
+      "category": "Unity prototype",
+      "file": "povi-unity.gif",
+      "width": 426,
+      "height": 260,
+      "animated": true,
+      "poster": "povi-unity-poster.jpg",
+      "description": "Prototyping in Unity: how POVI could actually feel from the player’s point of view.",
+      "link": "povi.html"
+    },
+    {
+      "id": "caravan-questions",
+      "title": "Questions on the Road",
+      "category": "Caravan",
+      "file": "caravan-questions.gif",
+      "width": 240,
+      "height": 520,
+      "animated": true,
+      "poster": "caravan-questions-poster.jpg",
+      "fit": "contain",
+      "phone": true,
+      "fitBg": "radial-gradient(circle at 18% 12%, #ffc9e0 0%, rgba(255, 201, 224, 0) 55%), radial-gradient(circle at 88% 90%, #c6efff 0%, rgba(198, 239, 255, 0) 55%), linear-gradient(165deg, #ffe3ef 0%, #e6dcff 55%, #d6ecff 100%)",
+      "description": "Pick up a question another driver left on the road, answer it out loud, then leave a story for whoever passes next."
+    },
+    {
+      "id": "caravan-company",
+      "title": "Company",
+      "category": "Caravan",
+      "file": "caravan-company.gif",
+      "width": 240,
+      "height": 520,
+      "animated": true,
+      "poster": "caravan-company-poster.jpg",
+      "fit": "contain",
+      "phone": true,
+      "fitBg": "radial-gradient(circle at 20% 14%, #d8ccff 0%, rgba(216, 204, 255, 0) 55%), radial-gradient(circle at 85% 88%, #c4f2d8 0%, rgba(196, 242, 216, 0) 55%), linear-gradient(165deg, #ebe2ff 0%, #ffe6f0 50%, #dcf7e8 100%)",
+      "description": "Late at night, talk to a stranger whose road overlaps yours."
+    }
+  ],
+  "hidden": [
+    {
+      "why": "Taken off the playground Nov 23 2026 (too much fine art). Move back into works to restore.",
+      "id": "vlVweQSEjlM5QXWM3KpsMDOHch0",
+      "title": "Aftermath",
+      "category": "Installation",
+      "file": "oil-painting-2024-vlVweQ.jpg",
+      "width": 4500,
+      "height": 3014,
+      "src": "https://framerusercontent.com/images/vlVweQSEjlM5QXWM3KpsMDOHch0.jpg?scale-down-to=1024&width=4500&height=3014"
+    },
+    {
+      "why": "Taken off the playground Nov 23 2026 (too much fine art). Move back into works to restore.",
+      "id": "t9oigYOfxNTz926iHPKaAtpUyDI",
+      "title": "Study",
+      "category": "Sketch",
+      "file": "sketch-study.jpg",
+      "width": 3024,
+      "height": 3763,
+      "src": "https://framerusercontent.com/images/t9oigYOfxNTz926iHPKaAtpUyDI.jpg?scale-down-to=1024&width=3024&height=3763"
+    },
+    {
+      "why": "Taken off the playground Nov 23 2026 (too much fine art). Move back into works to restore.",
+      "id": "EfGjLePoHdvBBBLjagmoVp4uYY",
+      "title": "Forgiveness",
+      "category": "Mixed Media",
+      "file": "artwork-mixed-media.jpg",
+      "width": 963,
+      "height": 2400,
+      "src": "https://framerusercontent.com/images/EfGjLePoHdvBBBLjagmoVp4uYY.jpg?scale-down-to=1024&width=963&height=2400"
+    },
+    {
+      "why": "Taken off the playground Nov 23 2026 (Jen asked to remove it). Move back into works to restore.",
+      "id": "lDNV1vzXEexp0Rmad7qjZ033U",
+      "title": "Enclosure",
+      "category": "installation",
+      "file": "installation-kusama.jpg",
+      "width": 2400,
+      "height": 1600,
+      "src": "https://framerusercontent.com/images/lDNV1vzXEexp0Rmad7qjZ033U.jpg?scale-down-to=1024&width=2400&height=1600"
+    },
+    {
+      "why": "Taken off the playground Nov 23 2026 (Jen asked to remove it). Move back into works to restore.",
+      "id": "graph-paper-corridor",
+      "title": "Graph Paper Corridor",
+      "category": "design exploration",
+      "file": "graph-paper-corridor.gif",
+      "width": 426,
+      "height": 266,
+      "animated": true,
+      "poster": "graph-paper-corridor-poster.jpg",
+      "description": "A sheet of graph paper with a hole in it. Scroll to push through into a corridor drawn entirely in grid lines.",
+      "link": "https://jhfyj.github.io/DesignChallengeCode/week-05-react/"
     }
   ]
 }

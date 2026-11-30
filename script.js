@@ -4017,15 +4017,15 @@ const COVER_SPECS = {
         accentLine: 'AIGA Civic by Design First place',
         description: 'A city app that walks NYC street vendors from the waitlist to a legal cart.',
         smudge: [{ word: 'cart.', from: 2, to: 5, dir: 'right' }],
-        imageSrc: './Cards/covers/spot-cover.webp',
-        frame: { x: -79, y: 31, w: 1217, h: 913 },
-        glows: [
-            { x: 530.5, y: 508.5, rx: 508.5, ry: 508.5, color: '#FFF27A', dark: '#C9B800' },
-            { x: 530, y: 539, rx: 279, ry: 279, color: '#FFE600', dark: '#E6CF00' },
-        ],
-        riso: { amount: 0.4 },
+        // Cover (Jen, Nov 28): the angled close-up phone on SPOT yellow from the
+        // case page's Solution section, rendered from that same drawn iPhone at
+        // 2x (_spot-cover-render.html in headless Chrome). Framed like The Dial:
+        // rounded top, fading out at the bottom. Was the two flat phones on grey
+        // (spot-cover.webp, which the grid tile still uses).
+        imageSrc: './Cards/covers/spot-cover-angle.webp',
+        frame: { x: 20, y: 23, w: 1019, h: 888, r: 16 }, fade: true,
+        riso: { amount: 0.25 },
         titleTop: 1067, bodyTop: 1174,
-        wire: { x: 21, y: 20, w: 1017, h: 1000 },
     },
     5: {
         cover: true, title: 'The Dial',
@@ -7867,7 +7867,8 @@ function setGridMediaPlaying(playing) {
     });
 }
 
-// Pointing at a card holds every other card's clip on its current frame, and
+// Hovering a card makes sure its own clip is playing; the rest keep running too
+// (Jen, Nov 29). Before, pointing at a card held every other card's clip on its current frame, and
 // leaving it lets them all run again. Only where the grid has more than one
 // column and a real hover: with one card per row there is nothing to single out.
 (function () {
@@ -7877,7 +7878,7 @@ function setGridMediaPlaying(playing) {
             if (!gridMediaOn || !focusable.matches) return;
             document.querySelectorAll('#grid-view video.grid-card-media').forEach((v) => {
                 if (card.contains(v)) { const r = v.play(); if (r) r.catch(() => {}); }
-                else v.pause();
+                // Others keep playing (Jen, Nov 29: hovering one card shouldn't pause the rest).
             });
         });
         card.addEventListener('mouseleave', () => {

@@ -45,15 +45,42 @@
   height: 36px;
 }
 
-/* Hover lifts the curl just a little. */
+/* Hover lifts the curl. Nov 28 (Jen: "on hover the paper doesn't react"):
+   56 x 36 -> 62 x 40 was too small to notice, and the cursor disappeared
+   into the corner (see below), so it read as dead. Now it lifts about 40%
+   further with a small spring and a deeper shadow under the flap. */
 @media (hover: hover) {
   #theme-peel.is-in:hover {
-    width: 62px;
-    height: 40px;
+    width: 78px;
+    height: 50px;
     transition:
-      width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-      height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      width 0.42s cubic-bezier(0.34, 1.4, 0.5, 1),
+      height 0.42s cubic-bezier(0.34, 1.4, 0.5, 1);
   }
+  #theme-peel.is-in:hover .peel-flap-wrap {
+    filter:
+      drop-shadow(-1px 2px 2px rgba(0, 0, 0, 0.2))
+      drop-shadow(-3px 6px 9px rgba(0, 0, 0, 0.16));
+  }
+  #theme-peel[data-paper="dark"].is-in:hover .peel-flap-wrap {
+    filter:
+      drop-shadow(-1px 2px 2px rgba(0, 0, 0, 0.55))
+      drop-shadow(-3px 6px 9px rgba(0, 0, 0, 0.5));
+  }
+}
+.peel-flap-wrap { transition: filter 0.35s ease; }
+
+/* The custom cursor over the corner (Nov 28). On About Me, Playground and
+   the project pages the dot sat under the corner (z 100 vs 100002), and on
+   Home the dark dot vanished into the black behind the curl, so with the
+   native cursor hidden there was nothing under the mouse at all. While over
+   the corner the dot comes on top and inverts against what is under it:
+   dark on the page, light on the revealed corner. */
+html.peel-hover #cursor-dot,
+html.peel-hover #dot-cursor {
+  z-index: 1000001 !important;
+  background: #fff !important;
+  mix-blend-mode: difference;
 }
 
 #theme-peel:focus { outline: none; }

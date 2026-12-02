@@ -1,0 +1,307 @@
+/* Mirror Physics case study (Jen, Dec 2): only what differs from the shared case-study components.
+   Components: case.css · chrome and type scale: site.css
+   Weights stay at 400 (titles 500 max), DM Sans, one accent. */
+
+:root {
+  --col: 880px;
+}
+
+/* ---------- the lock ---------- */
+
+.mp-gate {
+  min-height: calc(100vh - 120px);
+  min-height: calc(100svh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 0 48px;
+  box-sizing: border-box;
+}
+.gate-card {
+  margin: 0 auto;
+  width: min(440px, 100%);
+  padding: 40px 32px 34px;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease;
+}
+:root[data-theme="dark"] .gate-card { background: rgb(26, 26, 28); }
+
+.gate-title { font-weight: 400; }
+.gate-blurb { width: min(300px, 100%); }
+
+.gate-lock {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 16px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.gate-lock .lock-shackle {
+  transform-box: view-box;
+  transform-origin: 21px 14.5px;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.6, 1);
+}
+.gate-lock .lock-body,
+.gate-lock .lock-hole { transform-box: view-box; transform-origin: 16px 21px; }
+.gate-lock .lock-body { fill: rgb(252, 252, 252); }
+:root[data-theme="dark"] .gate-lock .lock-body { fill: rgb(26, 26, 28); }
+
+.gate-form {
+  position: relative;
+  width: min(300px, 100%);
+  margin: 22px auto 0;
+}
+.gate-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.gate-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 52px 0 18px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 16px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.02em;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gate-input::placeholder { color: var(--faint); letter-spacing: 0; }
+.gate-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.gate-go {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--page);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.gate-go:hover { transform: translateX(2px); }
+.gate-go svg {
+  width: 16px; height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gate-msg {
+  min-height: 22px;
+  margin: 10px 0 18px;
+  font-size: 14px;
+  color: var(--caption);
+}
+.gate-ask { margin-top: 4px; width: min(320px, 100%); }
+
+/* Checking: the button dims while the key is worked out. */
+.mp-gate.is-busy .gate-go { opacity: 0.4; pointer-events: none; }
+
+/* Wrong: a short shake, like a lock that will not turn. */
+.mp-gate.is-wrong .gate-card { animation: gate-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+.mp-gate.is-wrong .gate-input { border-color: rgb(220, 120, 110); }
+@keyframes gate-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+/* Right: the shackle pops open, then the card blurs away. */
+.mp-gate.is-opening .lock-shackle {
+  transform: translateY(-3.5px) rotate(20deg);
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mp-gate.is-opening .gate-card {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  filter: blur(8px);
+  transition-delay: 0.22s;
+}
+
+/* The case study arriving. */
+.mp.mp-enter { animation: mp-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes mp-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-card, .gate-lock .lock-shackle { transition: none !important; }
+  .mp-gate.is-wrong .gate-card { animation: none; }
+  .mp.mp-enter { animation: none; }
+}
+
+/* ---------- media wells ---------- */
+
+/* The Axon screens are white UI on white, so each sits in a soft grey well. */
+.mp-well { margin: 28px 0 0; }
+.mp-well > img,
+.mp-well > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: clamp(14px, 3.2vw, 32px);
+  background: rgb(247, 247, 248);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.mp-well--flush > img { padding: 0; background: #fff; }
+.mp-well--card > img { padding: clamp(24px, 6vw, 64px) clamp(24px, 20vw, 230px); }
+:root[data-theme="dark"] .mp-well > img,
+:root[data-theme="dark"] .mp-well > video { background: rgb(30, 30, 33); }
+
+.cap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--caption);
+}
+.cap .t { color: var(--head); }
+
+/* ---------- persona ---------- */
+
+.mp-persona {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: center;
+  margin: 44px 0 0;
+  padding: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.mp-persona-photo { width: 100%; height: auto; display: block; }
+.mp-persona-name { margin: 0; font-family: "DM Sans", sans-serif; font-size: 26px; font-weight: 400; color: var(--ink); }
+.mp-persona-role { margin: 4px 0 20px; font-size: 16px; color: var(--caption); }
+.mp-traits { list-style: none; margin: 0; padding: 0; }
+.mp-traits li {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* The takeaway from Mary: one line, big. */
+.mp-take {
+  margin: 56px 0 12px;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(24px, 3.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--caption);
+}
+.mp-take em { font-style: normal; color: var(--ink); }
+.mp-take-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+/* ---------- success means ---------- */
+
+.mp-funnel { margin: 32px 0 0; display: grid; gap: 12px; }
+.mp-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: center;
+}
+.mp-bar {
+  width: var(--w);
+  min-width: max-content;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: rgb(240, 240, 242);
+  font-size: 17px;
+  color: var(--caption);
+}
+:root[data-theme="dark"] .mp-bar { background: rgb(36, 36, 40); }
+.mp-step--goal .mp-bar { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .mp-step--goal .mp-bar { color: #121212; }
+.mp-metric { font-size: 18px; color: var(--ink); }
+.mp-note { margin: 24px 0 0; font-size: 15px; line-height: 1.5; color: var(--caption); }
+
+/* ---------- reflection ---------- */
+
+.mp-lines p {
+  margin: 0 0 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(28px, 4.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.mp-lines p span { color: var(--faint); }
+.mp-photos { margin-top: 48px; }
+
+/* ---------- process: Jen's drawing, live ---------- */
+
+.mp-process { margin: 32px 0 0; }
+.mp-process svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: rgb(252, 252, 252);
+}
+:root[data-theme="dark"] .mp-process svg { background: rgb(26, 26, 28); }
+.mp-rule, .mp-ring { fill: none; stroke: var(--ink); stroke-width: 2; }
+.mp-ring {
+  stroke-dasharray: 14.53 14.53;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mp-spin 10s linear infinite;
+}
+@keyframes mp-spin { to { transform: rotate(360deg); } }
+.mp-node { fill: rgb(252, 252, 252); stroke: var(--ink); stroke-width: 2; }
+:root[data-theme="dark"] .mp-node { fill: rgb(26, 26, 28); }
+.mp-t { font-family: "DM Sans", sans-serif; font-weight: 400; font-size: 26px; fill: var(--ink); }
+.mp-t--s { font-size: 19px; }
+.mp-t--c { fill: var(--caption); }
+.mp-walker { fill: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .mp-ring { animation: none; }
+  .mp-walker { display: none; }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 700px) {
+  .mp-persona { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px; }
+  .mp-persona-photo { width: min(260px, 100%); }
+  .mp-step { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .mp-metric { font-size: 15px; color: var(--caption); padding-left: 2px; }
+  .gate-card { padding: 34px 22px 30px; }
+  .mp-t { font-size: 32px; }
+  .mp-t--s { font-size: 22px; }
+}

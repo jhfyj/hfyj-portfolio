@@ -41,6 +41,9 @@ const PAGES = {
     techatnyutest: 'techatnyu-test.html',
     thedial: 'the-dial.html',
     bmw: 'bmw.html',
+    // Mirror Physics (Jen, Dec 2): password-locked and hidden, never linked from home.
+    // The readable source lives in _private/ (git-ignored); see tools/seal-mirror.mjs.
+    mirror: 'mirror.html',
     playground: 'playground.html',
     // The page's old address, kept so existing links still land on the table.
     sketchbook: 'sketchbook.html',
@@ -67,6 +70,7 @@ const CLASSIC_SCRIPTS = [
     'felt.js',
     'footer-deck.js',
     'grid-table.js',
+    'mirror-gate.js',
     'nav-squeeze.js',
     'peel.js',
     'photo-viewer.js',
@@ -102,6 +106,7 @@ const CLASSIC_STYLES = [
     'clarusai.css',
     'clarusai-test.css',
     'dice.css',
+    'mirror.css',
     'peel.css',
     'photo-viewer.css',
     'povi.css',

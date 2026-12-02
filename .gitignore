@@ -6,3 +6,6 @@ dist/
 .env
 .env.local
 .rivet/
+
+# Mirror Physics readable source and media (Jen, Dec 2). The repo is public: only the sealed copy is committed.
+_private/

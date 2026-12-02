@@ -308,8 +308,7 @@
 
 /* ---------- chicken mode stage (Jen, Dec 2) ----------
    Like the SPOT gallery tiles: the clip floats small on its own themed ground instead of
-   filling a grey well. A warm yolk ground with a trail of chicken footprints that walks
-   across behind the dialog, one step at a time, then fades and walks again. */
+   filling a grey well. A warm yolk ground with a little flock of checkmark chickens behind the dialog. */
 .cm { margin: 28px 0 0; }
 .cm-stage {
   position: relative; overflow: hidden; isolation: isolate;
@@ -321,13 +320,23 @@
     radial-gradient(55% 65% at 90% 100%, rgba(255, 196, 60, .45), rgba(255, 196, 60, 0) 70%),
     linear-gradient(160deg, #fffaf0 0%, #fff1cf 50%, #ffe3a3 100%);
 }
-.cm-trail { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.cm-step { opacity: 0; animation: cm-walk 9s linear infinite; animation-delay: calc(var(--i) * .4s); }
-@keyframes cm-walk {
-  0% { opacity: 0; }
-  3% { opacity: .5; }
-  62% { opacity: .5; }
-  78%, 100% { opacity: 0; }
+.cm-flock { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: .7; }
+/* Checkmark chickens: the tick from the clip, with a head, comb, tail and legs. Each one bobs
+   on its own beat, and now and then drops its chicken bits and is just a tick again, the
+   clip's joke in reverse. */
+.cm-hen {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: cm-bob 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.37s);
+}
+.cm-hen-bits { animation: cm-tick 11s steps(1, end) infinite; animation-delay: calc(var(--i) * -1.7s); }
+@keyframes cm-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-3px) rotate(-3deg); }
+  55% { transform: translateY(0) rotate(4deg); }
+}
+@keyframes cm-tick {
+  0%, 88% { opacity: 1; }
+  89%, 97% { opacity: 0; }
 }
 .cm-clip {
   display: block; width: clamp(200px, 29%, 300px); height: auto;
@@ -340,17 +349,27 @@
     radial-gradient(60% 70% at 20% 10%, rgba(255, 210, 120, .12), rgba(255, 210, 120, 0) 70%),
     linear-gradient(160deg, #2a2418 0%, #1f1a12 60%, #17130d 100%);
 }
-:root[data-theme="dark"] .cm-step { animation-name: cm-walk-dark; }
-@keyframes cm-walk-dark {
-  0% { opacity: 0; }
-  3% { opacity: .35; }
-  62% { opacity: .35; }
-  78%, 100% { opacity: 0; }
-}
+:root[data-theme="dark"] .cm-flock { opacity: .5; }
 @media (max-width: 640px) {
   .cm-stage { aspect-ratio: 4 / 3.4; }
   .cm-clip { width: 66%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cm-step { animation: none; opacity: .4; }
+  .cm-hen, .cm-hen-bits { animation: none; }
 }
+
+/* Crit board: the plate is the screenshot without ink; the pen layer on top is live
+   SVG that mirror-anim.js draws in (rings trace, notes type), like slide 145. */
+.mp-crit {
+  box-sizing: border-box;
+  padding: clamp(14px, 3.2vw, 32px);
+  background: rgb(247, 247, 248);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.mp-crit-in { position: relative; }
+.mp-crit-in > img { display: block; width: 100%; height: auto; }
+.mp-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mp-ink path { fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; }
+.mp-ink text { font-family: "Mynerve", cursive; font-weight: 400; fill: #1d1d1f; }
+:root[data-theme="dark"] .mp-crit { background: rgb(30, 30, 33); }

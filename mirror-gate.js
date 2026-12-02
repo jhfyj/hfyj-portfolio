@@ -114,6 +114,7 @@
             window.scrollTo(0, 0);
             hydrate(document);
             loadScript('case.js');
+            loadScript('mirror-anim.js');
         };
         if (animate && !reduce) {
             gate.classList.add('is-opening');

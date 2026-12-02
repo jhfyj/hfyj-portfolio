@@ -225,30 +225,101 @@
   color: var(--accent);
 }
 
-/* ---------- success means ---------- */
+/* ---------- success means: the share loop (Jen, Dec 2) ---------- */
 
-.mp-funnel { margin: 32px 0 0; display: grid; gap: 12px; }
-.mp-step {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: 20px;
-  align-items: center;
+.mp-loop {
+  margin: 32px 0 0;
+  padding: 40px 24px 34px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: rgb(252, 252, 252);
 }
-.mp-bar {
-  width: var(--w);
-  min-width: max-content;
-  box-sizing: border-box;
-  padding: 14px 18px;
-  border-radius: 8px;
-  background: rgb(240, 240, 242);
-  font-size: 17px;
-  color: var(--caption);
+:root[data-theme="dark"] .mp-loop { background: rgb(26, 26, 28); }
+.mp-loop-steps {
+  position: relative;
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-:root[data-theme="dark"] .mp-bar { background: rgb(36, 36, 40); }
-.mp-step--goal .mp-bar { background: var(--accent); color: #fff; }
-:root[data-theme="dark"] .mp-step--goal .mp-bar { color: #121212; }
-.mp-metric { font-size: 18px; color: var(--ink); }
-.mp-note { margin: 24px 0 0; font-size: 15px; line-height: 1.5; color: var(--caption); }
+.mp-loop-track {
+  position: absolute; z-index: 0;
+  left: 12.5%; right: 12.5%; top: 31px; height: 2px;
+  background: var(--rule);
+}
+.mp-loop-fill {
+  position: absolute; inset: 0;
+  background: var(--accent);
+  transform-origin: left center; transform: scaleX(0);
+  animation: mp-loop-fill 6.4s linear infinite;
+}
+.mp-loop-dot {
+  position: absolute; top: 50%; left: 0;
+  width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+  animation: mp-loop-dot 6.4s linear infinite;
+}
+@keyframes mp-loop-fill {
+  0%, 4% { transform: scaleX(0); opacity: 1; }
+  75%, 88% { transform: scaleX(1); opacity: 1; }
+  96%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes mp-loop-dot {
+  0% { left: 0; opacity: 0; }
+  4% { left: 0; opacity: 1; }
+  75%, 88% { left: 100%; opacity: 1; }
+  96%, 100% { left: 100%; opacity: 0; }
+}
+.mp-loop-step {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 0 8px;
+}
+.mp-loop-icon {
+  display: grid; place-items: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: #fff; border: 1px solid var(--rule);
+  color: var(--ink);
+  animation: mp-loop-lit 6.4s ease-out infinite;
+}
+.mp-loop-step:nth-child(2) .mp-loop-icon { animation-delay: 0s; }
+.mp-loop-step:nth-child(3) .mp-loop-icon { animation-delay: 1.39s; }
+.mp-loop-step:nth-child(4) .mp-loop-icon { animation-delay: 2.9s; }
+:root[data-theme="dark"] .mp-loop-icon { background: rgb(36, 36, 40); }
+.mp-loop-icon svg {
+  width: 26px; height: 26px;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+@keyframes mp-loop-lit {
+  0%, 2% { border-color: var(--rule); color: var(--ink); transform: scale(1); }
+  6% { border-color: var(--accent); color: var(--accent); transform: scale(1.08); }
+  14% { border-color: var(--accent); color: var(--accent); transform: scale(1); }
+  30%, 100% { border-color: var(--rule); color: var(--ink); transform: scale(1); }
+}
+.mp-loop-step--goal .mp-loop-icon {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+  animation: mp-loop-goal 6.4s ease-out infinite 4.29s;
+}
+:root[data-theme="dark"] .mp-loop-step--goal .mp-loop-icon { background: var(--accent); color: #121212; }
+@keyframes mp-loop-goal {
+  0%, 2% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 30%, transparent); }
+  8% { transform: scale(1.1); }
+  18% { transform: scale(1); box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; }
+}
+.mp-loop-label { margin-top: 16px; font-size: 18px; font-weight: 400; color: var(--ink); }
+.mp-loop-metric { margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--caption); }
+.mp-note { margin: 20px 0 0; font-size: 15px; line-height: 1.5; color: var(--caption); }
+@media (max-width: 700px) {
+  .mp-loop { padding: 28px 16px 24px; }
+  .mp-loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .mp-loop-track { display: none; }
+  .mp-loop-icon { width: 54px; height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-loop-fill { animation: none; transform: scaleX(1); }
+  .mp-loop-dot { animation: none; left: 100%; }
+  .mp-loop-icon, .mp-loop-step--goal .mp-loop-icon { animation: none; }
+}
 
 /* ---------- reflection ---------- */
 
@@ -270,6 +341,9 @@
   display: block;
   width: 100%;
   height: auto;
+  box-sizing: border-box;
+  /* breathing room above "Solidifying structure" and below "Feedback" (Jen, Dec 2); scales with the card */
+  padding: clamp(20px, 4%, 48px) 0;
   border: 1px solid var(--rule);
   border-radius: 12px;
   background: rgb(252, 252, 252);
@@ -299,8 +373,6 @@
 @media (max-width: 700px) {
   .mp-persona { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px; }
   .mp-persona-photo { width: min(260px, 100%); }
-  .mp-step { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .mp-metric { font-size: 15px; color: var(--caption); padding-left: 2px; }
   .gate-card { padding: 34px 22px 30px; }
   .mp-t { font-size: 32px; }
   .mp-t--s { font-size: 22px; }
@@ -308,7 +380,8 @@
 
 /* ---------- chicken mode stage (Jen, Dec 2) ----------
    Like the SPOT gallery tiles: the clip floats small on its own themed ground instead of
-   filling a grey well. A warm yolk ground with a little flock of checkmark chickens behind the dialog. */
+   filling a grey well. A warm yolk ground with a trail of chicken footprints that walks
+   across behind the dialog, one step at a time, then fades and walks again. */
 .cm { margin: 28px 0 0; }
 .cm-stage {
   position: relative; overflow: hidden; isolation: isolate;
@@ -320,23 +393,13 @@
     radial-gradient(55% 65% at 90% 100%, rgba(255, 196, 60, .45), rgba(255, 196, 60, 0) 70%),
     linear-gradient(160deg, #fffaf0 0%, #fff1cf 50%, #ffe3a3 100%);
 }
-.cm-flock { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: .7; }
-/* Checkmark chickens: the tick from the clip, with a head, comb, tail and legs. Each one bobs
-   on its own beat, and now and then drops its chicken bits and is just a tick again, the
-   clip's joke in reverse. */
-.cm-hen {
-  transform-box: fill-box; transform-origin: 50% 100%;
-  animation: cm-bob 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.37s);
-}
-.cm-hen-bits { animation: cm-tick 11s steps(1, end) infinite; animation-delay: calc(var(--i) * -1.7s); }
-@keyframes cm-bob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  30% { transform: translateY(-3px) rotate(-3deg); }
-  55% { transform: translateY(0) rotate(4deg); }
-}
-@keyframes cm-tick {
-  0%, 88% { opacity: 1; }
-  89%, 97% { opacity: 0; }
+.cm-trail { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.cm-step { opacity: 0; animation: cm-walk 9s linear infinite; animation-delay: calc(var(--i) * .4s); }
+@keyframes cm-walk {
+  0% { opacity: 0; }
+  3% { opacity: .5; }
+  62% { opacity: .5; }
+  78%, 100% { opacity: 0; }
 }
 .cm-clip {
   display: block; width: clamp(200px, 29%, 300px); height: auto;
@@ -349,27 +412,34 @@
     radial-gradient(60% 70% at 20% 10%, rgba(255, 210, 120, .12), rgba(255, 210, 120, 0) 70%),
     linear-gradient(160deg, #2a2418 0%, #1f1a12 60%, #17130d 100%);
 }
-:root[data-theme="dark"] .cm-flock { opacity: .5; }
+:root[data-theme="dark"] .cm-step { animation-name: cm-walk-dark; }
+@keyframes cm-walk-dark {
+  0% { opacity: 0; }
+  3% { opacity: .35; }
+  62% { opacity: .35; }
+  78%, 100% { opacity: 0; }
+}
 @media (max-width: 640px) {
   .cm-stage { aspect-ratio: 4 / 3.4; }
   .cm-clip { width: 66%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cm-hen, .cm-hen-bits { animation: none; }
+  .cm-step { animation: none; opacity: .4; }
 }
 
 /* Crit board: the plate is the screenshot without ink; the pen layer on top is live
    SVG that mirror-anim.js draws in (rings trace, notes type), like slide 145. */
 .mp-crit {
   box-sizing: border-box;
-  padding: clamp(14px, 3.2vw, 32px);
-  background: rgb(247, 247, 248);
+  padding: 0;
+  background: #ececec;
   border: 1px solid var(--rule);
   border-radius: 12px;
+  overflow: hidden;
 }
 .mp-crit-in { position: relative; }
 .mp-crit-in > img { display: block; width: 100%; height: auto; }
 .mp-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .mp-ink path { fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; }
 .mp-ink text { font-family: "Mynerve", cursive; font-weight: 400; fill: #1d1d1f; }
-:root[data-theme="dark"] .mp-crit { background: rgb(30, 30, 33); }
+:root[data-theme="dark"] .mp-crit { background: #ececec; }

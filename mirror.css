@@ -305,3 +305,52 @@
   .mp-t { font-size: 32px; }
   .mp-t--s { font-size: 22px; }
 }
+
+/* ---------- chicken mode stage (Jen, Dec 2) ----------
+   Like the SPOT gallery tiles: the clip floats small on its own themed ground instead of
+   filling a grey well. A warm yolk ground with a trail of chicken footprints that walks
+   across behind the dialog, one step at a time, then fades and walks again. */
+.cm { margin: 28px 0 0; }
+.cm-stage {
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 2 / 1; border-radius: 12px;
+  display: grid; place-items: center;
+  color: rgb(196, 128, 24);
+  background:
+    radial-gradient(60% 70% at 20% 10%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(55% 65% at 90% 100%, rgba(255, 196, 60, .45), rgba(255, 196, 60, 0) 70%),
+    linear-gradient(160deg, #fffaf0 0%, #fff1cf 50%, #ffe3a3 100%);
+}
+.cm-trail { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.cm-step { opacity: 0; animation: cm-walk 9s linear infinite; animation-delay: calc(var(--i) * .4s); }
+@keyframes cm-walk {
+  0% { opacity: 0; }
+  3% { opacity: .5; }
+  62% { opacity: .5; }
+  78%, 100% { opacity: 0; }
+}
+.cm-clip {
+  display: block; width: clamp(200px, 29%, 300px); height: auto;
+  border-radius: 12px; background: #fff;
+  box-shadow: 0 18px 40px rgba(120, 72, 0, .16), 0 3px 8px rgba(120, 72, 0, .1);
+}
+:root[data-theme="dark"] .cm-stage {
+  color: rgb(255, 205, 110);
+  background:
+    radial-gradient(60% 70% at 20% 10%, rgba(255, 210, 120, .12), rgba(255, 210, 120, 0) 70%),
+    linear-gradient(160deg, #2a2418 0%, #1f1a12 60%, #17130d 100%);
+}
+:root[data-theme="dark"] .cm-step { animation-name: cm-walk-dark; }
+@keyframes cm-walk-dark {
+  0% { opacity: 0; }
+  3% { opacity: .35; }
+  62% { opacity: .35; }
+  78%, 100% { opacity: 0; }
+}
+@media (max-width: 640px) {
+  .cm-stage { aspect-ratio: 4 / 3.4; }
+  .cm-clip { width: 66%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-step { animation: none; opacity: .4; }
+}

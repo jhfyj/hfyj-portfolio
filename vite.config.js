@@ -70,6 +70,7 @@ const CLASSIC_SCRIPTS = [
     'felt.js',
     'footer-deck.js',
     'grid-table.js',
+    'mirror-anim.js',
     'mirror-gate.js',
     'nav-squeeze.js',
     'peel.js',

@@ -215,7 +215,7 @@
         '.intro > *',
         '.why > .eyebrow, .why > .statement',
         '.why-copy p', '.why-figure',
-        '.cv .eyebrow', '.exp-row', '.edu-row',
+        '.cv .eyebrow', '.exp-row', '.ach-row', '.edu-row',
         '.people > .eyebrow, .people > .statement, .people > .body-copy',
         '.strip', '.org',
         '.sundays-copy > *', '.polaroid',
@@ -358,8 +358,25 @@
                 top = rand(minT, maxT);
             } else {
                 const rowBox = row.getBoundingClientRect();
-                left = rand(8, Math.max(8, host.width - w - 8));
-                top = rowBox.bottom - host.top + rand(6, 18);
+                const org = row.querySelector('.exp-org');
+                const roles = row.querySelector('.exp-roles');
+                const orgBox = org ? org.getBoundingClientRect() : null;
+                const rolesBox = roles ? roles.getBoundingClientRect() : null;
+                // Company left, role right: the print drops into the empty
+                // stretch between them, beside the row being hovered, so it
+                // never lands on top of the text. Too narrow for that (the
+                // row has stacked), it falls below the row as before.
+                const gapL = orgBox && rolesBox ? orgBox.left + Math.min(orgBox.width, 300) + 24 : 0;
+                const gapR = rolesBox ? rolesBox.left - 24 : 0;
+                if (rolesBox && orgBox && rolesBox.left > orgBox.left + 40 && gapR - gapL > w * 0.6) {
+                    const minL = gapL - host.left;
+                    const maxL = Math.max(minL, gapR - host.left - w);
+                    left = rand(minL, maxL);
+                    top = rowBox.top - host.top + rowBox.height / 2 - h * 0.45 + rand(-14, 14);
+                } else {
+                    left = rand(8, Math.max(8, host.width - w - 8));
+                    top = rowBox.bottom - host.top + rand(6, 18);
+                }
             }
             card.style.left = left + 'px';
             card.style.top = top + 'px';

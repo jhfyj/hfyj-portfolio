@@ -1524,10 +1524,11 @@ html[data-restore-view="grid"] #grid-view {
 
 .gh-statement {
   font-family: 'DM Sans', system-ui, sans-serif;
-  font-size: clamp(0.875em, 2.8vw, 1.5rem);
+  /* One quality at a time (Jen, Dec 5); sized down from 40px to 30px max the same evening: one quality at a time, see gh-cycle.js */
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
   font-weight: 500;
   color: var(--t1);
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0;
   max-width: 1200px;
 }
@@ -1540,6 +1541,43 @@ html[data-restore-view="grid"] #grid-view {
 .gh-sel-pink::-moz-selection   { background: #F54672; color: #fff; }
 .gh-sel-green::-moz-selection  { background: #00D343; color: #fff; }
 .gh-sel-orange::-moz-selection { background: #F5B846; color: #fff; }
+
+
+/* One quality at a time (Jen, Dec 5): intentionality, then playfulness,
+   then the desire to challenge. All three sit in the same grid cell so the
+   line never jumps; gh-cycle.js splits each into letters that fade in one
+   after another, hold, then fade out before the next one comes in. */
+.gh-cycle {
+  display: inline-grid;
+}
+.gh-cycle-phrase {
+  grid-area: 1 / 1;
+}
+.gh-w { white-space: nowrap; }
+.gh-ch {
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.35s ease, filter 0.35s ease;
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+.gh-cycle-phrase.is-on .gh-ch {
+  opacity: 1;
+  filter: blur(0);
+  transition-duration: 0.5s;
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-ch, .gh-cycle-phrase.is-on .gh-ch { transition: none; filter: none; }
+}
+/* the full sentence, for screen readers only */
+.gh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .gh-muted {
   display: block;
@@ -1862,9 +1900,10 @@ html.gh-handle-drag .gh-handle.br::before {
    outright, guaranteeing a genuine restart-from-0 next time rather than
    resuming from wherever a paused animation had drifted to. */
 .gh-green {
-  top: 4px;
-  left: -2px;
-  width: 12px;
+  /* em, not px (Jen, Dec 5): the doodles scale with the bigger text. 1em = the old 36px */
+  top: 0.111em;
+  left: -0.056em;
+  width: 0.333em;
   height: auto;
   transform-origin: 88% 82%;
   opacity: 0;
@@ -1882,9 +1921,9 @@ html.gh-handle-drag .gh-handle.br::before {
 
 /* Orange arcs — top-right, close to the word, draws/grows up from its left corner */
 .gh-orange {
-  top:0px;
-  left: 32px;
-  width: 24px;
+  top: 0;
+  left: 0.889em;
+  width: 0.667em;
   height: auto;
 }
 .gh-orange path {
@@ -1915,9 +1954,9 @@ html.gh-handle-drag .gh-handle.br::before {
   animation-iteration-count: infinite;
   animation-name: none;
 }
-.gh-pink-bottom { top: 0px;  left: 30px; width: 7px; animation-delay: 3s; }
-.gh-pink-middle { top: -6px; left: 41px; width: 6px; animation-delay:3.2s; }
-.gh-pink-top    { top: -14px; left: 36px; width: 5px; animation-delay: 3.4s; }
+.gh-pink-bottom { top: 0;  left: 0.833em; width: 0.194em; animation-delay: 3s; }
+.gh-pink-middle { top: -0.167em; left: 1.139em; width: 0.167em; animation-delay:3.2s; }
+.gh-pink-top    { top: -0.389em; left: 1em; width: 0.139em; animation-delay: 3.4s; }
 .gh-art.gh-doodles-play .gh-pink-dot {
   animation-name: gh-doodle-pop;
 }
@@ -1929,8 +1968,8 @@ html.gh-handle-drag .gh-handle.br::before {
   pointer-events: none;
   left: 59%;
   bottom: 0px;
-  width: 140px;
-  height: 8px;
+  width: 3.889em;
+  height: 0.222em;
   transform: translateX(-50%);
 }
 .gh-squiggle path {
@@ -1993,12 +2032,21 @@ html.gh-handle-drag .gh-handle.br::before {
   100% { stroke-dashoffset: -111; opacity: 0; }
 }
 
+/* No decoration on "cards" (Jen, Dec 5): the green droplets, orange arcs,
+   pink dots and blue squiggle are hidden, so it's just the blue word.
+   The SVGs stay in index.html and the keyframes above are kept, so
+   deleting this block brings them back. */
+.gh-art .gh-doodle,
+.gh-art .gh-squiggle {
+  display: none;
+}
+
 @media (max-width: 760px) {
   #grid-hero {
     max-width: none;
     padding: 128px 1rem 0;
   }
-  .gh-statement { font-size: clamp(1.25rem, 5vw, 1rem); }
+  .gh-statement { font-size: clamp(1.25rem, 5.6vw, 1.625rem); }
 }
 
 @media (max-width: 500px) {

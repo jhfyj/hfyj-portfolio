@@ -69,6 +69,8 @@ const CLASSIC_SCRIPTS = [
     'dice.js',
     'felt.js',
     'footer-deck.js',
+    'gh-cycle.js',
+    'gh-cards-reveal.js',
     'grid-table.js',
     'mirror-anim.js',
     'mirror-gate.js',

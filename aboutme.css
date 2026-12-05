@@ -6,6 +6,9 @@
   color: var(--body);
   margin: 0 0 20px;
 }
+/* The phrases that used to be blue. Still lifted off the grey body copy,
+   just in the page's ink instead of the accent. */
+.why-em { color: var(--ink); }
 
 /* ---------- hero fan ---------- */
 
@@ -113,50 +116,44 @@
 .exp-row,
 .edu-row {
   display: grid;
+  /* Company on the left, role and dates on the right. The right column
+     starts a little past the middle, so long company names keep one line. */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0 24px;
   align-items: start;
-  padding: 18px 0;
+  padding: 20px 0;
 }
-/* Both lists share one track set so Education's org names line up with
-   Experience's. The date track is a percentage so it closes as the column
-   narrows instead of holding a fixed 220px of dead space. Education has no
-   logo, so its body simply starts in the third track. */
-.exp-row,
-.edu-row { grid-template-columns: clamp(100px, 22%, 220px) 48px minmax(0, 1fr); gap: 0 24px; }
-.edu-row .exp-body { grid-column: 3; }
 
+.exp-org,
+.exp-role,
 .exp-date {
-  font-size: 18px;
-  font-weight: 300;
-  color: var(--caption);
-  padding-top: 2px;
-}
-
-.exp-logo {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  border-radius: 6px;
-}
-.exp-logo-wide { object-fit: contain; }
-
-.exp-body { display: block; }
-.exp-org {
-  display: block;
-  font-size: 22px;
-  color: var(--accent);
-}
-.exp-role {
   display: block;
   font-size: 18px;
-  color: var(--body);
-  margin-top: 4px;
+  line-height: 1.4;
+  font-weight: 400;
 }
-.exp-sub {
-  display: block;
-  font-size: 16px;
-  font-weight: 300;
-  color: var(--caption);
-  margin-top: 2px;
+.exp-org { color: var(--ink); }
+.exp-roles { display: block; }
+.exp-role { color: var(--ink); }
+/* The date is a footnote to the role: smaller and grey, so the role leads. */
+.exp-date { color: var(--caption); font-size: 15px; margin-top: 2px; }
+/* A second role at the same place stacks under the first. */
+.exp-role-next { margin-top: 14px; }
+
+/* More than one role: a thin line runs down from the company name for as
+   long as its roles go, tying them to the one place. */
+.exp-multi .exp-org {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.exp-multi .exp-org::after {
+  content: "";
+  flex: 1;
+  width: 1px;
+  margin-top: 10px;
+  background: var(--caption);
+  opacity: 0.45;
 }
 
 /* Hover print for an experience. Position is written in aboutme.js, somewhere
@@ -216,6 +213,95 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .exp-float.is-on { animation: none; }
+}
+
+/* ---------- achievements ----------
+   Same two tracks as the experience rows, so the award name lines up with
+   the company names and the picture starts where the roles do. Award on the
+   left (title, then project in grey), a rounded picture on the right. */
+.ach-list { list-style: none; margin: 0; padding: 0; }
+.ach-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0 24px;
+  align-items: start;
+  padding: 20px 0;
+}
+.ach-title {
+  display: block;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--ink);
+}
+.ach-sub {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--caption);
+  margin-top: 2px;
+}
+.ach-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.ach-media > img,
+.ach-media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Caravan is two app screens, not a photo: they sit on the card's own grey,
+   cropped tight, with the shadow falling on that grey. */
+.ach-screens {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+}
+.ach-screens > img {
+  width: auto;
+  height: 82%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+:root[data-theme="dark"] .ach-screens > img { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
+
+/* Competition rows open their project (Jen, Dec 5): hovering a row swaps the
+   dot for the same 'open project' pill the case-page cards use (data-cursor,
+   handled in site.js), and the whole row is the link. Caravan has no case
+   page yet, so it says 'coming soon' and is not a link, like Nenos on Home. */
+.ach-row { position: relative; }
+.ach-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 12px;
+}
+/* Award emoji ahead of the subtitle (Jen, Dec 5): trophy for first place,
+   medal for honorable mention. Apple emoji images, like the Clarus card, so
+   they look the same on every device. Decorative, so alt is empty. */
+.ach-emoji {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.35em;
+  vertical-align: -0.18em;
+}
+.ach-link:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 4px; }
+.ach-media > img,
+.ach-media > video { transition: transform 0.6s ease; }
+.ach-row:not(.is-soon):hover .ach-media > img,
+.ach-row:not(.is-soon):hover .ach-media > video { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .ach-row:not(.is-soon):hover .ach-media > img,
+  .ach-row:not(.is-soon):hover .ach-media > video { transform: none; }
 }
 
 /* ---------- my people ---------- */
@@ -852,23 +938,8 @@ body.has-dot .strip { cursor: none; }
 
 /* ---------- responsive ---------- */
 
-/* Wide enough for the two lists to sit side by side. Experience gets the larger
-   share — five entries and longer org names — but only 1.2, not more: Education
-   carries the same empty logo track (see below), so a wider split pushes
-   "B.F.A Interactive Media Arts" onto a second line. Below about 1.15 the debt
-   moves the other way and "NYU Entrepreneurial Institute" wraps instead. 1.2 is
-   the widest that keeps both on one line at every width from 1080px up. */
-@media (min-width: 1080px) {
-  .cv {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 64px;
-    align-items: start;
-  }
-  /* Education keeps Experience's track set here, empty logo track and all.
-     Reclaiming that width for the text would leave 24px between a date and its
-     entry against Experience's 96px, and the two lists sit side by side — the
-     mismatch reads immediately even across the column gap. */
-}
+/* Experience and Education stay stacked at every width: with company on the
+   left and role on the right, each list needs the full width. */
 
 /* The deck beside the text rather than under it. It is a fixed 420px object
    next to a paragraph that can have any width, so the copy takes the flexible
@@ -909,19 +980,15 @@ body.has-dot .strip { cursor: none; }
   .faq-photos .polaroid { width: calc(50% - 6px); max-width: 160px; }
 }
 
-/* Below this the date can no longer hold its own column without squeezing the
-   org names, so it moves up onto its own line and the row goes logo + text. */
-@media (max-width: 700px) {
+@media (max-width: 560px) {
+  .ach-row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  .ach-sub { font-size: 14px; }
   .exp-row,
-  .edu-row { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; }
-  .exp-row .exp-date,
-  .edu-row .exp-date { grid-column: 1 / -1; padding-top: 0; }
-  /* Education has no logo, so it drops the logo track entirely and runs flush
-     left. Stacked, the date sits on its own line directly above, so the entry
-     lines up under its own year — holding an empty 48px track here would only
-     indent the text away from the date it belongs to. */
-  .edu-row { grid-template-columns: minmax(0, 1fr); }
-  .edu-row .exp-body { grid-column: auto; }
+  .edu-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px 0; }
+  .exp-multi .exp-org { display: block; }
+  .exp-multi .exp-org::after { display: none; }
+  .exp-role-next { margin-top: 10px; }
+  .exp-date { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

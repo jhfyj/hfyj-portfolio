@@ -2336,8 +2336,8 @@ const ABOUT = {
     greet: { base: 697, size: 39 },
     stmt: { base: 801, size: 62, lh: 92, maxW: 930 },
     muted: { base: 1274, size: 38, lh: 50,
-        lines: ['Curr. building communities at tech@nyu. Prev.',
-            'shuffling at BMW Designworks and Mirror Physics'] },
+        lines: ['Currently tech@nyu.',
+            'Previously BMW Designworks and Mirror Physics'] },   // same words as the grid view (Jen, Dec 7)
     // The grid hero's own px were drawn at a 24px statement; this is how many
     // design px one of those is on the card.
     K: 62 / 24,
